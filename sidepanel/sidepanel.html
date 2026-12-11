@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadFlow Reading Studio</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-badge">RF</span>
+        <div>
+          <h1>ReadFlow</h1>
+          <p class="subtitle">Distraction-Free &amp; Speed Reading</p>
+        </div>
+      </div>
+      <button id="btn-launch-reader" class="btn-primary" title="Toggle Reader Overlay (Alt+Shift+R)">
+        Reader View
+      </button>
+    </div>
+    <div id="page-banner" class="page-banner">
+      <span id="page-title" class="page-title">Detecting active article…</span>
+      <span id="page-meta" class="page-meta"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="reader" role="tab">Reader</button>
+    <button class="tab" data-tab="speed" role="tab">Speed</button>
+    <button class="tab" data-tab="quiz" role="tab">Quiz</button>
+    <button class="tab" data-tab="library" role="tab">Library</button>
+  </nav>
+
+  <main class="content">
+    <!-- TAB 1: READER CONTROLS -->
+    <section id="tab-reader" class="panel active">
+      <div class="card">
+        <div class="card-title">Quick Modes</div>
+        <div class="mode-grid">
+          <button id="btn-mode-reader" class="mode-btn">Clean Overlay</button>
+          <button id="btn-mode-focus" class="mode-btn">Focus Line</button>
+          <button id="btn-mode-bionic" class="mode-btn">Bionic Bold</button>
+          <button id="btn-mode-rsvp" class="mode-btn">Full-Screen RSVP</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Theme</div>
+        <div class="theme-grid" id="theme-grid">
+          <button class="theme-chip" data-theme="light">Light</button>
+          <button class="theme-chip" data-theme="sepia">Sepia</button>
+          <button class="theme-chip" data-theme="dark">Dark</button>
+          <button class="theme-chip" data-theme="contrast">High Contrast</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Typography &amp; Layout</div>
+
+        <label class="field">
+          <span>Font Family</span>
+          <select id="opt-font">
+            <option value="serif">Serif (Georgia)</option>
+            <option value="sans">Sans-Serif (System)</option>
+            <option value="dyslexic">Wide / Dyslexia-Friendly</option>
+            <option value="mono">Monospace</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Font Size <strong id="val-font-size">19px</strong></span>
+          <input id="opt-font-size" type="range" min="14" max="30" step="1" value="19" />
+        </label>
+
+        <label class="field">
+          <span>Line Height <strong id="val-line-height">1.75</strong></span>
+          <input id="opt-line-height" type="range" min="1.3" max="2.4" step="0.05" value="1.75" />
+        </label>
+
+        <label class="field">
+          <span>Column Width <strong id="val-max-width">700px</strong></span>
+          <input id="opt-max-width" type="range" min="520" max="960" step="20" value="700" />
+        </label>
+
+        <div class="field-row">
+          <span>Alignment</span>
+          <div class="seg-group" id="align-group">
+            <button class="seg-btn active" data-align="left">Left</button>
+            <button class="seg-btn" data-align="justify">Justify</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPEED READER (RSVP) -->
+    <section id="tab-speed" class="panel">
+      <div class="card rsvp-card">
+        <div class="rsvp-stage">
+          <span id="sp-before" class="rsvp-before"></span>
+          <span id="sp-focus" class="rsvp-focus">R</span>
+          <span id="sp-after" class="rsvp-after">eady</span>
+        </div>
+        <div class="progress-bar"><div id="sp-progress" class="progress-fill"></div></div>
+        <div id="sp-counter" class="muted center">Load article to start speed reading</div>
+        <div class="rsvp-actions">
+          <button id="sp-prev" class="btn-secondary">« Sentence</button>
+          <button id="sp-play" class="btn-primary">Play</button>
+          <button id="sp-next" class="btn-secondary">Sentence »</button>
+        </div>
+        <label class="field" style="margin-top: 12px;">
+          <span>Reading Speed <strong id="val-wpm">320 WPM</strong></span>
+          <input id="opt-wpm" type="range" min="150" max="900" step="10" value="320" />
+        </label>
+        <div class="row-gap">
+          <button id="sp-load-page" class="btn-secondary full">Load Active Article</button>
+          <button id="sp-open-overlay" class="btn-secondary full">Open Full-Screen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPREHENSION QUIZ -->
+    <section id="tab-quiz" class="panel">
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Comprehension Check</div>
+          <button id="btn-gen-quiz" class="btn-primary btn-sm">Generate Quiz</button>
+        </div>
+        <p class="muted" style="margin-top:0;">
+          Tests recall of key concepts from the active article — 100% local, zero API required.
+        </p>
+        <div id="quiz-score" class="quiz-score hidden"></div>
+        <div id="quiz-list" class="quiz-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIBRARY & PROGRESS -->
+    <section id="tab-library" class="panel">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="stat-articles" class="stat-val">0</div>
+          <div class="stat-label">Articles Tracked</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-words" class="stat-val">0</div>
+          <div class="stat-label">Total Words</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Reading Progress &amp; History</div>
+          <button id="btn-save-current" class="btn-secondary btn-sm">+ Save Current</button>
+        </div>
+        <div id="history-list" class="list-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="status-bar" class="status-bar hidden"></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
